@@ -9,3 +9,19 @@ services:
       STUDENT_NAME: ${STUDENT_NAME:-unknown}
       STUDENT_ID: ${STUDENT_ID:-unknown}
     restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.13.7
+    container_name: prometheus
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alert.rules.yml:/etc/prometheus/alert.rules.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:

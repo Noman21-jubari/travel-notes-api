@@ -1,0 +1,22 @@
+groups:
+  - name: travel-notes-api
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[1m]))
+            / sum(rate(http_requests_total[1m])) > 0.05
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate on Travel Notes API"
+          description: "More than 5% of requests failed with a 5xx status during the last minute (current: {{ $value | humanizePercentage }})."
+
+      - alert: AppDown
+        expr: up{job="travel-notes-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Travel Notes API is down"
+          description: "Prometheus could not scrape the application for 30 seconds."
