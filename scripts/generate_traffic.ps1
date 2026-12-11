@@ -16,7 +16,9 @@ $counts = @{}
 
 function Send-Request {
     param([string]$Method, [string]$Path, [string]$Body)
-    $params = @{ Uri = "$BaseUrl$Path"; Method = $Method; UseBasicParsing = $true; TimeoutSec = 5 }
+    # DisableKeepAlive: a new connection per request. With a reused connection, Windows PowerShell 5.1
+    # delayed the POST body by ~40 ms, which showed up as fake API latency in Grafana (p95).
+    $params = @{ Uri = "$BaseUrl$Path"; Method = $Method; UseBasicParsing = $true; TimeoutSec = 5; DisableKeepAlive = $true }
     if ($Body) { $params.Body = $Body; $params.ContentType = "application/json" }
     try {
         $status = [string](Invoke-WebRequest @params).StatusCode
