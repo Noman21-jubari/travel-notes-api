@@ -1,0 +1,12 @@
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local environment variables (may contain personal/secret values)
+.env
+
+# Private assignment files and personal AI working notes (not part of the public repo)
+_private/
+CLAUDE.md
