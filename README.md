@@ -6,6 +6,13 @@ A small Flask API for saving travel notes, built for the ESOF401 Software Deploy
 Maintenance final project. It is packaged with Docker, tested and built by GitHub Actions,
 monitored with Prometheus and Grafana, and its logs are collected with Grafana Alloy and Loki.
 
+## Architecture
+
+![Architecture diagram](docs/architecture.png)
+
+The diagram source (Mermaid) and a description of the code, metrics and logs flows are in
+[docs/architecture.md](docs/architecture.md).
+
 ## Tools
 
 | Phase | Tool | Role |
